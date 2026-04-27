@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Key Button</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .key-btn {
+      background-color: #ff9800;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .key-btn:hover {
+      background-color: #e68900;
+      transform: scale(1.1);
+    }
+
+    .fade {
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Estilo para mostrar la clave */
+    .key-display {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #00ffcc;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .key-display.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="keyButton" class="key-btn">Get Key</button>
+  <div id="keyDisplay" class="key-display"></div>
+
+  <script>
+    const btn = document.getElementById('keyButton');
+    const keyDisplay = document.getElementById('keyDisplay');
+    const keyValue = "free_6746588888955573hu8";
+    let hasKey = false;
+
+    btn.addEventListener('click', () => {
+      hasKey = !hasKey;
+      btn.textContent = hasKey ? 'Give Key' : 'Get Key';
+      btn.classList.remove('fade');
+      void btn.offsetWidth; // Reinicia animación
+      btn.classList.add('fade');
+
+      if (hasKey) {
+        keyDisplay.textContent = `KEY: ${keyValue}`;
+        keyDisplay.classList.add('show');
+      } else {
+        keyDisplay.classList.remove('show');
+        setTimeout(() => keyDisplay.textContent = '', 500);
+      }
+    });
+  </script>
+
+</body>
+</html>
